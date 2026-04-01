@@ -5,6 +5,7 @@ import {
   SignedIn, 
   SignedOut 
 } from '@clerk/nextjs'
+import Link from 'next/link'
 
 export default function Home(){  
   return(
@@ -24,9 +25,15 @@ export default function Home(){
       </SignedOut>
 
       <SignedIn>
-        <UserButton>
-          <p className="mt-4">You are logged in!</p>
-        </UserButton>
+        <div className='flex flex-col items-center gap-4'>
+          <UserButton/>
+          <Link 
+            href="/dashboard">
+            <button className='bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold'>
+              Go to Dashboard →
+            </button>
+          </Link>
+        </div>
       </SignedIn>
 
     </main>

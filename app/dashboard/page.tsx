@@ -18,6 +18,7 @@ export default function Dashboard() {
         body: JSON.stringify({ content: input })
       })
       const data = await res.json()
+      console.log('API response:', data)
       setOutputs(data)
     } catch (err) {
       console.error(err)
@@ -72,6 +73,15 @@ export default function Dashboard() {
             ))}
           </div>
         )}
+
+        {/* Input Type Badge */}
+        {outputs && !loading && (
+          <div className='mb-4 text-sm text-center'>
+            <span className='bg-green-100 text-green-700 px-3 py-1 rounded-full font-medium'>
+              ✅ Content extracted from: {outputs.inputType === 'youtube' ? '🎥 YouTube' : outputs.inputType === 'url' ? '🌐 Blog/Article' : '📝 Text'}
+            </span>
+          </div>
+        )}  
 
         {/* Output Cards */}
         {outputs && !loading && (

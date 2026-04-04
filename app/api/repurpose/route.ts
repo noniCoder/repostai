@@ -1,6 +1,8 @@
 import OpenAI from 'openai'
 import { NextResponse } from 'next/server'
 import {detectInputType, extractYoutubeContent, extractBlogContent} from '@/lib/scraper'
+import { supabase } from '@/lib/supabase'
+import { auth } from '@clerk/nextjs/server'
 
 const openai = new OpenAI({
     apiKey: process.env.OPENAI_API_KEY
@@ -63,6 +65,24 @@ export async function POST(req:Request) {
         ]
     })
         const result = JSON.parse(completion.choices[0].message.content || '{}')
+
+        try{
+            const {userId} = auth()
+            if(userId) {
+                await supabase.from('repurposes').insert([{
+                    user_id : userId,
+                    input_url : inputType !== 'text' ? content : null,
+                    input_text : inputType === 'text' ? content : null,
+                    twitter : result.twitter,
+                    linkedin : result.linkedin,
+                    instagram : result.instagram,
+                    newsletter : result.newsletter,
+                    blog_summary : result.blog_summary
+                }])
+            }
+        }catch(error){
+            console.error('Save Error : ' , error)
+        }
         return NextResponse.json({...result, inputType})
     }catch(aiError){
         console.error("Repurpose error: ", aiError)

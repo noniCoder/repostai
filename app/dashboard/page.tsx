@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { UserButton } from '@clerk/nextjs'
+import Link from 'next/link'
 
 export default function Dashboard() {
   const [input, setInput] = useState('')
@@ -39,10 +40,15 @@ export default function Dashboard() {
         {/* Header */}
         <div className="flex justify-between items-center mb-8">
           <div>
-            <h1 className="text-3xl font-bold">RepostAI</h1>
+            <h1 className="text-gray-800 text-3xl font-bold">RepostAI</h1>
             <p className="text-gray-500">Repurpose your content in 30 seconds</p>
           </div>
-          <UserButton />
+          <div className='flex items-center gap-4 '>
+            <Link href="/history" className='text-sm text-gray-500 hover:text-gray-800'>
+              History
+            </Link>
+            <UserButton/>
+          </div>
         </div>
 
         {/* Input Section */}

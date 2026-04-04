@@ -1,16 +1,30 @@
 'use client'
 
-import { useState } from 'react'
+import { useUser } from '@clerk/nextjs'
+import { useEffect,useState } from 'react'
 import { UserButton } from '@clerk/nextjs'
 import Link from 'next/link'
 
 export default function Dashboard() {
+  const {user} = useUser()
+  const [usageCount, setUsageCount] = useState(0)
+  const [plan, setPlan] = useState('free')
+  const [usageLoading, setUsageLoading] = useState(true)
+  const FREE_LIMIT = 5
+
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
   const [outputs, setOutputs] = useState<any>(null)
 
   const handleRepurpose = async () => {
     if (!input.trim()) return
+
+    //Check usage limit
+    if(plan === 'free' && usageCount >= FREE_LIMIT){
+      alert('You have reached your free limit! Upgrade to Pro for unlimited repurposes.')
+      return
+    }
+
     setLoading(true)
     try {
       const res = await fetch('/api/repurpose', {
@@ -21,6 +35,7 @@ export default function Dashboard() {
       const data = await res.json()
       console.log('API response:', data)
       setOutputs(data)
+      fetchUsage()
     } catch (err) {
       console.error(err)
     } finally {
@@ -31,6 +46,20 @@ export default function Dashboard() {
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text)
     alert('Copied!')
+  }
+
+  useEffect(()=>{
+    if(user){
+      fetchUsage()
+    }
+  }, [user])
+
+  const fetchUsage = async ()=>{
+    const res = await fetch('/api/usage')
+    const data = await res.json()
+    setUsageCount(data.count || 0)
+    setPlan(data.plan || 'free')
+    setUsageLoading(false)
   }
 
   return (
@@ -59,6 +88,30 @@ export default function Dashboard() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
           />
+
+          {/* Usage Bar */}
+          {!usageLoading && (plan === 'free' || plan === '') &&(
+            <div className='mt-4 mb-2'>
+              <div className='flex justify-between text-sm text-gray-500 mb-1'>
+                <span>Monthly Usage</span>
+                <span className={usageCount >= FREE_LIMIT ? 'text-red-500 font-semibold': ''}>
+                  {usageCount} of {FREE_LIMIT} used
+                </span>
+              </div>
+              <div className='w-full bg-gray-200 rounded-full h-2'>
+                <div
+                  className={`h-2 rounded-full transition-all ${usageCount >= FREE_LIMIT ? 'bg-red-500' : 'bg-blue-600'}`}
+                  style={{width : `${Math.min((usageCount / FREE_LIMIT) *100,100)}%`}}
+                ></div>
+                {usageCount >= FREE_LIMIT &&(
+                  <p className='text-red-500 text-sm mt-2 text-center font-medium'>
+                    ⚠️ You have reached your free limit. Upgrade to Pro for unlimited repurposes!
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
+
           <button
             onClick={handleRepurpose}
             disabled={loading || !input.trim()}

@@ -4,8 +4,12 @@ import { useUser } from '@clerk/nextjs'
 import { useEffect,useState } from 'react'
 import { UserButton } from '@clerk/nextjs'
 import Link from 'next/link'
+import  {UpgradeModal}  from '@/components/upgrade-modal'
+import { tree } from 'next/dist/build/templates/app-page'
 
 export default function Dashboard() {
+  const[showUpgradeModal, setShowUpgradeModal] = useState(false)
+
   const {user} = useUser()
   const [usageCount, setUsageCount] = useState(0)
   const [plan, setPlan] = useState('free')
@@ -21,7 +25,7 @@ export default function Dashboard() {
 
     //Check usage limit
     if(plan === 'free' && usageCount >= FREE_LIMIT){
-      alert('You have reached your free limit! Upgrade to Pro for unlimited repurposes.')
+      setShowUpgradeModal(true)
       return
     }
 
@@ -76,6 +80,11 @@ export default function Dashboard() {
             <Link href="/history" className='text-sm text-gray-500 hover:text-gray-800'>
               History
             </Link>
+            {plan === 'free' &&(
+              <button onClick={()=> setShowUpgradeModal(true)} className='text-sm bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold'>
+                Upgrade to Pro
+              </button>
+            )}
             <UserButton/>
           </div>
         </div>
@@ -169,6 +178,10 @@ export default function Dashboard() {
         )}
 
       </div>
+      <UpgradeModal
+        isOpen = {showUpgradeModal}
+        onClose={()=> setShowUpgradeModal(false)}
+      />
     </main>
   )
 }

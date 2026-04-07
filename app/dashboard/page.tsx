@@ -6,8 +6,11 @@ import { UserButton } from '@clerk/nextjs'
 import Link from 'next/link'
 import  {UpgradeModal}  from '@/components/upgrade-modal'
 import { tree } from 'next/dist/build/templates/app-page'
+import { supabase } from '@/lib/supabase'
+import { useRouter } from 'next/navigation'
 
 export default function Dashboard() {
+  const router = useRouter()
   const[showUpgradeModal, setShowUpgradeModal] = useState(false)
 
   const {user} = useUser()
@@ -55,6 +58,7 @@ export default function Dashboard() {
   useEffect(()=>{
     if(user){
       fetchUsage()
+      checkOnboarding()
     }
   }, [user])
 
@@ -64,6 +68,14 @@ export default function Dashboard() {
     setUsageCount(data.count || 0)
     setPlan(data.plan || 'free')
     setUsageLoading(false)
+  }
+
+  const checkOnboarding = async ()=>{
+    const{data} = await supabase.from('users').select('onboarded').eq('id', user?.id).single()
+
+    if(data && !data.onboarded){
+      router.push('/onboarding')
+    }
   }
 
   return (

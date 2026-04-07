@@ -86,7 +86,7 @@ export default function Home(){
             {[
               { icon: '🎥', title: 'YouTube support', desc: 'Paste any YouTube URL and we automatically extract the transcript' },
               { icon: '📝', title: 'Blog scraping', desc: 'Paste any blog or article URL and we extract the main content' },
-              { icon: '🐦', title: 'Twitter threads', desc: 'Properly formatted numbered threads optimized for engagement' },
+              { icon: '🐦', title: 'X threads', desc: 'Properly formatted numbered threads optimized for engagement' },
               { icon: '💼', title: 'LinkedIn posts', desc: 'Professional posts with a strong hook to maximize reach' },
               { icon: '📸', title: 'Instagram captions', desc: 'Punchy captions with 10-15 relevant hashtags included' },
               { icon: '📧', title: 'Newsletter + Blog', desc: 'Conversational newsletter blurb and SEO-friendly blog summary' },

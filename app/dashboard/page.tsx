@@ -10,6 +10,9 @@ import { supabase } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
 
 export default function Dashboard() {
+  const [niche, setNiche] = useState('general')
+  const [tone, setTone] = useState('professional')
+
   const router = useRouter()
   const[showUpgradeModal, setShowUpgradeModal] = useState(false)
 
@@ -37,7 +40,7 @@ export default function Dashboard() {
       const res = await fetch('/api/repurpose', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ content: input })
+        body: JSON.stringify({ content: input, niche, tone })
       })
       const data = await res.json()
       console.log('API response:', data)
@@ -67,6 +70,8 @@ export default function Dashboard() {
     const data = await res.json()
     setUsageCount(data.count || 0)
     setPlan(data.plan || 'free')
+    setNiche(data.niche || 'general')
+    setTone(data.tone || 'professional')
     setUsageLoading(false)
   }
 

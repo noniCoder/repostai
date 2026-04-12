@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 import {auth} from '@clerk/nextjs/server'
-import { getUsageCount, getUserPlan } from "@/lib/usage";
-import { error } from "console";
-import next from "next";
+import { getUsageCount } from "@/lib/usage";
+import { supabase } from "@/lib/supabase";
 
 export async function GET() {
     try{
@@ -13,9 +12,15 @@ export async function GET() {
         }
 
         const count = await getUsageCount(userId)
-        const usage  = await getUserPlan(userId)
 
-        return NextResponse.json({count, usage})
+        const {data} = await supabase.from('users').select('plan, niche, tone').eq('id', userId).single()
+
+        return NextResponse.json({
+            count, 
+            plan: data?.plan || 'free',
+            niche: data?.niche || 'general',
+            tone: data?.tone || 'professional'
+        })
     }catch(error){
         console.error('Usage error: ', error)
         return NextResponse.json({error: "Failed to get usage"}, {status: 500})

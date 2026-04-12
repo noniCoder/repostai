@@ -11,19 +11,32 @@ export default function Home(){
     <main className='min-h-screen bg-white'>
 
       {/* NAVBAR */}
-      <nav className='flex justify-between items-center px-8 py-4 border-b'>
-        <h1 className='text-xl font-bold text-black'>Repost AI</h1>
-        <div className='flex gap-4 items-center'>
-          <SignedOut>
-            <SignInButton mode='modal'>
-              <button className='text-sm text-gray-600 hover:text-gray-900'>Sign In</button>
-            </SignInButton>
-          </SignedOut>
-          <SignedIn>
-            <button onClick={()=> router.push('/dashboard')} className='text-sm bg-blue-600 text-white px-4 py-2 rounded-lg'>Go to Dashboard →</button>
-          </SignedIn>
-        </div>
-      </nav>
+      <nav className="flex justify-between items-center px-8 py-4 border-b">
+      <h1 className="text-xl font-bold text-black">RepostAI</h1>
+      <div className="flex gap-4 items-center">
+        <SignedOut>
+          <SignInButton mode="modal">
+            <button className="text-sm text-gray-600 hover:text-gray-900">
+              Sign In
+            </button>
+          </SignInButton>
+          <SignUpButton mode="modal">
+            <button className="text-sm bg-blue-600 text-white px-4 py-2 rounded-lg">
+              Get Started Free
+            </button>
+          </SignUpButton>
+        </SignedOut>
+        <SignedIn>
+          <button
+            onClick={() => router.push('/dashboard')}
+            className="text-sm text-gray-600 hover:text-gray-900 cursor-pointer"
+          >
+            Dashboard
+          </button>
+          <UserButton />
+        </SignedIn>
+      </div>
+    </nav>
 
       {/* HERO SECTION */}
       <section className='text-center px-8 py-24 max-w-4xl mx-auto'>
@@ -45,7 +58,7 @@ export default function Home(){
             </SignUpButton>
           </SignedOut>
           <SignedIn>
-            <button onClick={()=> router.push('/dashboard')} className='bg-blue-600 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-blue-700'>
+            <button onClick={()=> router.push('/dashboard')} className='bg-blue-600 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-blue-700 cursor-pointer'>
               Go to Dashboard →
             </button>
           </SignedIn>
